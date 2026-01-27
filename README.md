@@ -50,6 +50,18 @@ Context / Container 구조와 Addressables, UniTask를 활용해 **확장성과 
 
 ---
 
+## Demo
+
+[▶ 사이드 프로젝트 ] ▶️ https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing
+
+---
+
+## Tech Blog
+
+[▶ 과거 기술 블로그 ] ▶️ https://blog.naver.com/kimdaeyoo_
+
+---
+
 ## Purpose
 
 이 저장소는 단순 기능 구현이 아닌,
