@@ -52,7 +52,16 @@ Context / Container 구조와 Addressables, UniTask를 활용해 **확장성과 
 
 ## Demo
 
-[▶ 사이드 프로젝트 ] ▶️ https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing
+**사이드 프로젝트**
+
+![사이드 프로젝트 데모](Docs/Demo/demo-preview.gif)
+
+| | |
+|---|---|
+| **전체 영상 (HD)** | [GitHub에서 보기](https://raw.githubusercontent.com/Kimdaeyoo/unity-client-architecture/main/Docs/Demo/side-project-demo.mp4) |
+| **백업** | [Google Drive에서 보기](https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing) |
+
+> GitHub README는 저장소 내 `<video>` 태그를 지원하지 않아, 미리보기는 GIF로 표시합니다.
 
 ---
 
