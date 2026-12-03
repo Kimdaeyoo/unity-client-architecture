@@ -67,7 +67,7 @@ Context / Container 구조와 Addressables, UniTask를 활용해 **확장성과 
 
 ## Tech Blog
 
-[▶ 과거 기술 블로그 ] ▶️ https://blog.naver.com/kimdaeyoo_
+[▶ 과거 기술 블로그 ] ▶️ [ https://blog.naver.com/kimdaeyoo_ ]
 
 ---
 
