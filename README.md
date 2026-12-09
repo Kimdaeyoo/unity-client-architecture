@@ -60,7 +60,7 @@ Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라�
 <th width="50%">v2: BM (2026) — 야구 매니저</th>
 </tr>
 <tr>
-<td><img src="Docs/Demo/demo-preview.gif" alt="v1 구조로 만든 게임 데모"></td>
+<td><img src="Docs/Demo/hero-history.gif" alt="Hero History 플레이 장면(마을, 전투, 다리 밑 오리, 밤, 비)"></td>
 <td align="center">영상 추가 예정</td>
 </tr>
 <tr>
