@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unity Client Portfolio · Architecture</title>
+<style>
+:root{--bg:#ffffff;--bg2:#f6f8fa;--ink:#1f2328;--mut:#59636e;--line:#d1d9e0;--acc:#0969da;--acc2:#ddf4ff;--code:#eff2f5;--shadow:0 1px 0 rgba(31,35,40,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--bg2:#151b23;--ink:#e6edf3;--mut:#9198a1;--line:#3d444d;--acc:#4493f8;--acc2:#121d2f;--code:#212830}}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{border-bottom:1px solid var(--line);background:var(--bg2)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:16px;padding:22px 0 14px;flex-wrap:wrap}
+.brand h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.brand p{margin:0;color:var(--mut);font-size:14px}
+.brand .gh{margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:14px;color:var(--ink);background:var(--bg)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{padding:12px 16px;color:var(--mut);font-weight:600;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--ink);text-decoration:none}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:#fd8c73}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;padding-top:28px;padding-bottom:80px}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.toc{display:none}}
+.toc{position:sticky;top:64px;align-self:start;font-size:13.5px;border-left:1px solid var(--line);padding-left:14px;max-height:calc(100vh - 90px);overflow:auto}
+.toc b{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.toc a{display:block;color:var(--mut);padding:3px 0}
+.toc a.h3{padding-left:12px;font-size:13px}
+.toc a.on{color:var(--acc);font-weight:600}
+.md{min-width:0}
+.md h1{font-size:30px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.md h2{font-size:23px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.md h3{font-size:18px;margin:26px 0 8px}
+.md p,.md ul,.md ol{margin:0 0 14px}
+.md li{margin:3px 0}
+.md code{background:var(--code);padding:.15em .4em;border-radius:5px;font-size:85%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.md blockquote{margin:0 0 14px;padding:2px 16px;border-left:4px solid var(--line);color:var(--mut)}
+.md table{border-collapse:collapse;margin:0 0 16px;display:block;overflow-x:auto;max-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:7px 13px;vertical-align:top}
+.md th{background:var(--bg2);font-weight:600}
+.md tr:nth-child(2n) td{background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+.md td:first-child code{white-space:nowrap}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+.md img[src$=".png"]{background:#fff;border:1px solid var(--line);padding:8px}
+.md hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{border:1px solid var(--line);border-radius:8px;padding:10px 16px;flex:1;max-width:48%}
+.pager a small{display:block;color:var(--mut);font-size:12px}
+.pager a.next{text-align:right;margin-left:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:9;cursor:zoom-out;padding:16px}
+#lb[hidden]{display:none}
+#lb img{max-width:96vw;max-height:94vh;background:#fff;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">
+  <div><h1>Unity Client Portfolio</h1><p>Architecture v1 → v2 · 김대유</p></div>
+  <a class="gh" href="https://github.com/Kimdaeyoo/unity-client-architecture">GitHub 저장소 →</a>
+</div></header>
+<nav class="tabs" aria-label="문서 탭"><div class="wrap"><a class="tab" href="#overview" data-k="overview">Overview</a><a class="tab" href="#v1" data-k="v1">v1 — Previous</a><a class="tab" href="#v2" data-k="v2">v2 — Current</a></div></nav>
+<div class="wrap layout">
+  <article class="md" id="view"></article>
+  <aside class="toc" id="toc"></aside>
+</div>
+<div id="lb" hidden><img alt=""></div>
+<script id="data" type="application/json">{"overview": {"dir": "", "md": "# Unity Client Portfolio\n\nUnity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라이언트 아키텍처(v1 → v2)와 참여한 프로젝트를 정리했습니다.\n\n## Architecture\n\n- **v1 (`Scripts/`)**: 이전에 설계한 아키텍처. Context 계층 아래 월드, 엔티티, UI, 리소스 컨테이너\n- **v2 (`Packages/`)**: 현재 아키텍처. 장르와 상관없이 새 프로젝트의 뼈대로 쓰려고 만든 개인 UPM 패키지 발췌. v1의 한계(계층 규칙을 사람이 지켜야 함)를 어셈블리, 계약, 스코프로 막음\n\n| 페이지 | 내용 |\n|---|---|\n| **1. v1 — Previous Architecture**<br>[문서 사이트](#v1), [저장소에서 보기](Scripts/README.md) | Key Architecture, Core Systems(Data, Entity/World, UI, Resource), 설계 결정과 한계 |\n| **2. v2 — Current Architecture (Packages)**<br>[문서 사이트](#v2), [저장소에서 보기](Packages/README.md) | Packages(app, di, resource, data, ui 등 14개), Key Architecture, Core Systems(DI, Data, UI, Resource) |\n\n### What Changed\n\n| | v1 (Previous) | v2 (Current) |\n|---|---|---|\n| 시작점 | `GameManager`가 Context를 순서대로 호출 | `CompositionRoot` + `ContextRunner`, 단계마다 전 Context를 끝까지 돌고 다음 단계 |\n| Context 접근 | static 전역 프로퍼티 | 생성자로 받은 계약(인터페이스)만 사용, static 접근점 없음 |\n| 계층 규칙 | 구두 규칙 | asmdef 참조와 패키지 의존 방향으로 강제 |\n| 생명주기 호출 | 메서드 이름 문자열 + 리플렉션 | `IContext`, `IManager` 인터페이스 |\n| 의존 연결 | 직접 참조 | DI 컨테이너, 수명 경계마다 스코프 |\n| 리소스 수명 | 풀 컨트롤러, 해제는 호출하는 쪽이 챙김 | 스코프가 소유, 스코프를 닫으면 전부 해제 |\n| 테이블 로드 | `[TableName]` 리플렉션, 라벨 일괄 로드 | 생성 코드 `TableSet`, 표 단위 작업 스레드 로드, 동시 수 제한 |\n| UI | `UIContainer`가 열고 닫음, 씬 변경 시 전부 닫음 | `UIManager`가 UI마다 리소스 스코프와 DI 자식 스코프를 열고, 닫으면 둘 다 해제 |\n| 로그 | `Debugger` | `KLog`, 릴리스 빌드에서 호출문째 제거 |\n\n### Technical Stack\n\n| | v1 (`Scripts/`) | v2 (`Packages/`) |\n|---|---|---|\n| 외부 라이브러리 | Unity, C#, UniTask, UniRx, DOTween, Addressables, MessagePack | Unity, C#, UniTask, R3, ZString, ZLinq, LitMotion, MessagePack, Addressables |\n| 직접 만든 것 | Context 계층과 생명주기 전달, 속성 기반 테이블 로더, 엔티티 구조와 월드 이벤트 흐름, 풀링 컨트롤러, UI 베이스 계층 | 앱 시작점과 단계 규칙, DI 컨테이너와 스코프, 리소스 스코프, 테이블 로더, UI 매니저, 로거 |\n\n> v1은 2021년부터 실무 프로젝트에 적용하며 개선해 온 구조를 개인 프로젝트에서 재정립한 아키텍처입니다.<br>\n> v2는 2026년 실무 설계와 같은 방향을 장르에 구애받지 않는 재사용 프레임워크로 고도화해, 개인 패키지로 구축했습니다.\n\n## Projects\n\n### Personal Projects\n\n<table>\n<tr>\n<th width=\"50%\">제일검키우기 (2020, 출시) — 방치형 RPG<\/th>\n<th width=\"50%\">Project Hero (2021) — 방치형 RPG<\/th>\n<\/tr>\n<tr>\n<td><img src=\"Docs/Demo/sword-master.gif\" alt=\"제일검키우기 플레이 장면(전투, 동료 뽑기, 파티 전투)\"><\/td>\n<td><img src=\"Docs/Demo/project-hero.gif\" alt=\"Project Hero 플레이 장면\"><\/td>\n<\/tr>\n<tr>\n<td>전체 영상: <a href=\"https://www.youtube.com/watch?v=zciRuyDtBPw\">YouTube 1<\/a>, <a href=\"https://www.youtube.com/watch?v=lxrE2L9R3Rc\">YouTube 2<\/a><\/td>\n<td>전체 영상: <a href=\"https://blog.naver.com/kimdaeyoo_/222407238323\">블로그<\/a><\/td>\n<\/tr>\n<tr>\n<th width=\"50%\">v1: Hero History (2024) — 스토리 중심 액션 어드벤처 RPG<\/th>\n<th width=\"50%\">v2: BM (2026) — 야구 매니저<\/th>\n<\/tr>\n<tr>\n<td><img src=\"Docs/Demo/demo-preview.gif\" alt=\"v1 구조로 만든 게임 데모\"><\/td>\n<td align=\"center\">영상 추가 예정<\/td>\n<\/tr>\n<tr>\n<td>전체 영상 (HD): <a href=\"https://raw.githubusercontent.com/Kimdaeyoo/unity-client-architecture/main/Docs/Demo/side-project-demo.mp4\">GitHub에서 보기<\/a><br>백업: <a href=\"https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing\">Google Drive에서 보기<\/a><\/td>\n<td><\/td>\n<\/tr>\n<\/table>\n\n### Company Projects\n\n| 프로젝트 | 장르 | 링크 |\n|---|---|---|\n| 쿠킹타워 솔리테어 | 솔리테어 카드 | [블로그 영상](https://blog.naver.com/kimdaeyoo_/221572734595) |\n| 마이아이돌 | 꾸미기 | [블로그 영상](https://blog.naver.com/kimdaeyoo_/221572747276) |\n| NEO SAGA | SLG | [APKPure](https://apkpure.com/kr/neo-saga-prologue-edition/com.mojitogames.neo) |\n| 로한2 | MMO RPG | [Google Play](https://play.google.com/store/apps/details?id=com.playwith.rohan2.kr&hl=ko) |\n| 키링키우기 | 방치형 | [Google Play](https://play.google.com/store/apps/details?id=com.ex2games.keyring&hl=ko) |\n\n## Tech Blog\n\n과거 기술 블로그: [blog.naver.com/kimdaeyoo_](https://blog.naver.com/kimdaeyoo_)\n"}, "v1": {"dir": "Scripts", "md": "# v1 — Previous Architecture\n\n이전(2024년) 설계한 클라이언트 아키텍처입니다. 코드는 이 구조를 적용한 2D 액션 RPG 프로젝트에서 발췌했습니다.\n\n## Key Architecture\n\n![GameManager Architecture Diagram](../Docs/UML/V1_GameManager.png)\n\n| 층 | 맡는 일 | 코드 |\n|---|---|---|\n| Entry | `GameManager`만 Unity 생명주기를 받고, Context에 System → Repository → Logic 순서로 전달 | [GameManager.cs](GameManager.cs) |\n| SystemContext | Addressables 래핑, 리소스 로드와 해제 | [SystemContext.cs](System/SystemContext.cs), [AddressableSystem.cs](System/AddressableSystem.cs) |\n| RepositoryContext | 테이블 데이터 로드와 조회 | [RepositoryContext.cs](Repository/RepositoryContext.cs) |\n| LogicContext | 게임 로직 허브. 하위 컨테이너(Scene, GameWorld, Entity, UI, Resource …)를 static 프로퍼티로 들고, 생명주기(`OnAwake`, `OnStart`, `OnClear`)를 리플렉션으로 일괄 호출 | [LogicContext.cs](Logic/LogicContext.cs) |\n\nUML: [Context](../Docs/UML/Context.png)\n\n## Core Systems\n\n### Data / Repository\n- 테이블 클래스에 `[TableName]`을 달면 Addressables `Table` 라벨에서 위치를 찾아 전 테이블을 로드\n- 테이블을 추가해도 로더 코드를 고치지 않음, 로드 후 Dictionary로 캐싱\n- 코드: [RepositoryContext.cs](Repository/RepositoryContext.cs), [TableEnemy.cs](Repository/TableEnemy.cs)\n\n### Entity / World\n- **Player / Enemy 분리**: `EntityBase` 아래 `EntityPlayer`, `EntityEnemyBase` → `EntityEnemy`\n- **Move / Renderer / Sight 모듈화**: 엔티티는 MoveController(이동), Renderer(스프라이트, 피격 셰이더), Sight(시야) 컴포넌트를 조합\n- **Object Pooling**: 적은 Instantiate가 아니라 풀에서 대여(`RentEntityPool`)하고 반납\n- **월드 이벤트 흐름(UniRx 스트림)**: 엔티티는 상태를 스트림으로 알리고, 컨테이너가 구독해 맵, 스폰, 연출에 연결. 엔티티는 맵과 스폰을 직접 알지 않음\n\n![World Event Architecture Diagram](../Docs/UML/V1_WorldEvent.png)\n\n- 코드: [GameWorldContainer.cs](Logic/InGame/GameWorldContainer.cs), [EntityContainer.cs](Logic/InGame/Entity/EntityContainer.cs), [EntityContainer.Player.cs](Logic/InGame/Entity/EntityContainer.Player.cs), [EntityContainer.Enemy.cs](Logic/InGame/Entity/EntityContainer.Enemy.cs), [EntityPlayer.cs](Logic/InGame/Entity/Player/EntityPlayer.cs), [EntityEnemy.cs](Logic/InGame/Entity/Enemy/EntityEnemy.cs), [EntityRendererBase.cs](Logic/InGame/Entity/EntityRendererBase.cs)\n\n![Entity UML](../Docs/UML/Entity.png)\n\n![GameWorld UML](../Docs/UML/InGame.png)\n\n### UI\n- **Panel / Popup / Widget 계층**: `UIWidgetBase` → `UIBase` → `UIPanelBase`, `UIPopupBase`\n- **캔버스 층 분리**: Hud, Panel, Popup, System, Effect\n- **Async UI 로딩**: Addressables `UI` 라벨, `OpenPanelUIAsync<T>`, `OpenPopupUIAsync<T>`\n- **씬 변경 시 자동 정리**: `activeSceneChanged`에서 열린 UI를 모두 닫음\n- 코드: [UIContainer.cs](Logic/UI/UIContainer.cs), [UI/Base](Logic/UI/Base)\n\n![UI UML](../Docs/UML/UI.png)\n\n### Resource\n- Addressables 로드와 풀 대여, 반납을 `ResourceContainer` 한곳으로 모음(Entity, UI, Effect 풀)\n- 코드: [ResourceContainer.cs](Logic/Resource/ResourceContainer.cs), [PoolingController.cs](Logic/Resource/PoolingController.cs), [ObjectPooling.cs](Logic/Resource/ObjectPooling.cs)\n\n## Design Decisions & Limits\n\n| 결정 | 이유 | 알고 있는 한계 |\n|---|---|---|\n| MonoBehaviour 진입점 1개 | 초기화 순서를 Unity 실행 순서에 맡기지 않고 코드로 고정 | GameManager에 순서 지식이 몰림 |\n| Context 3층 분리 | 엔진 의존(System)과 데이터(Repository)를 게임 로직에서 떼기 | **규칙일 뿐 강제가 아님**. 어디서든 static으로 접근 가능 |\n| 컨테이너끼리 스트림으로 연결 | 엔티티가 맵, 스폰, 연출을 직접 알지 않게 | 구독이 컨테이너 곳곳에 흩어져 흐름 추적이 어려움 |\n| `[TableName]` + 라벨 일괄 로드 | 테이블 추가 시 로더 수정 없음 | 리플렉션 비용, 테이블 간 로드 순서 제어 없음 |\n| 풀링을 ResourceContainer로 | 대여, 반납 지점 일원화 | 해제 시점은 호출하는 쪽이 챙겨야 함 |\n\n이 한계를 어떻게 막았는지는 다음 페이지에 있습니다.\n\n"}, "v2": {"dir": "Packages", "md": "# v2 — Current Architecture (Packages)\n\n최근(2026년) 설계한 클라이언트 아키텍처입니다. 코드는 개인 UPM 패키지에서 발췌했습니다.\n\n- **패키지로 만든 이유**: 여러 프로젝트와 회사를 거치며 새 프로젝트를 시작할 때마다 비슷한 로직(앱 시작, 리소스, 테이블, UI 등)을 매번 새로 만들어야 했습니다. 이것을 장르와 상관없이 쓸 수 있는 큰 뼈대(프레임워크)로 묶어 자산으로 남기면, 새 프로젝트를 빠르게 구성할 수 있다고 판단했습니다.\n\n- **v1에서 바꾼 점**: v1의 가장 큰 한계는 \"계층 규칙을 사람이 지켜야 한다\"는 점이었습니다. v2는 이를 **어셈블리, 계약, 스코프로 막는** 방향입니다.\n\n- 패키지 저장소는 비공개이고, 구조를 볼 수 있는 범위만 옮겼습니다.\n\n| 패키지 | 코드 | 한 줄 |\n|---|---|---|\n| [`com.ktech.app`](com.ktech.app) | 발췌 | 앱 시작점, Context와 매니저 실행 순서, 씬 전환 |\n| [`com.ktech.di`](com.ktech.di) | 발췌 | 생성자 주입 컨테이너와 스코프 |\n| [`com.ktech.resource`](com.ktech.resource) | 발췌 | 리소스 스코프, 풀 |\n| [`com.ktech.data`](com.ktech.data) | 발췌 | 테이블 로더 |\n| [`com.ktech.ui`](com.ktech.ui) | 발췌 | UI 매니저, 위젯 기반 클래스, 위젯 공통 함수 |\n| `com.ktech.log` | — | 로거 |\n| `com.ktech.core` | — | 공용 유틸: 컬렉션, PCG 난수, 시간, 확장 메서드 |\n| `com.ktech.save` | — | 로컬 저장: 설정, 게임 진행 데이터, 백업, 변조 검사 |\n| `com.ktech.localize` | — | 현지화: 언어별 문구, 이미지, 스프라이트, 음성 |\n| `com.ktech.font` | — | 언어별 폰트 폴백, 머티리얼 프리셋 |\n| `com.ktech.build` | — | 빌드 파이프라인: 코드 생성 → 검사 → 테스트 → 빌드 |\n| `com.ktech.cheat` | — | 개발용 치트 명령, 치트 패널 |\n| `com.ktech.importpolicy` | — | 에디터 임포트 정책: 텍스처, 오디오, 모델 설정 규칙과 위반 보고 |\n| `Tools/TableConverter` | — | 기획 엑셀 → 테이블 바이트, C# 코드(.NET 8) |\n\n## Key Architecture\n\n`GameManager`, `SystemContext`, `RepositoryContext`, `LogicContext`는 게임 쪽 코드의 사용 예입니다(패키지 가이드 예시). 패키지는 계약과 실행 규칙만 갖고, 어떤 Context를 어떤 순서로 만들지는 게임이 `CreateContexts()`에서 정합니다.\n\n![Context Architecture Diagram](../Docs/UML/Current_Context.png)\n\n![Context Boot Sequence Diagram](../Docs/UML/Current_ContextBoot.png)\n\n| 층 | 맡는 일 | v1에서는 | 코드 |\n|---|---|---|---|\n| Entry | `CompositionRoot`(추상 MonoBehaviour)를 게임이 상속해 Context 목록을 의존 순서대로 만듦 | `GameManager`가 직접 호출 | `com.ktech.app/Runtime/CompositionRoot.cs` |\n| Context 실행 | `ContextRunner`가 단계마다 모든 Context를 끝낸 뒤 다음 단계로, 해제는 역순, 부팅 실패, 취소 처리 | 리플렉션으로 메서드 이름 호출 | `ContextRunner.cs`, `IContext.cs` |\n| Manager 실행 | Context 안 매니저를 `ManagerGroup`이 같은 규칙으로 실행. 형제 매니저는 초기화부터 이탈까지만 호출 가능 | 컨테이너가 static으로 서로 호출 | `ManagerGroup.cs`, `IManager.cs` |\n| 씬 전환 | `SceneFlow`: 새 씬 로드 → 루트에 주입 → 진입 → 이전 씬 이탈 → 언로드. 실패하면 되돌림 | `SceneContainer` | `SceneFlow.cs`, `ISceneRoot.cs` |\n| 계층 규칙 | 패키지마다 asmdef. 의존 방향 밖의 타입은 이름조차 쓸 수 없음 | 구두 규칙 | 각 패키지 `*.asmdef` |\n\n\n## Core Systems\n\n### DI\n- `ContainerBuilder`(등록) → `Container`(생성, 해석) 분리. 컨테이너에는 등록 API가 없음\n- 수명 3종: Transient, Singleton(선언한 컨테이너에 하나), Scoped(요청한 컨테이너마다 하나)\n- 수명 경계마다 `Scope`. 해제하면 그 스코프가 만든 `IDisposable`을 생성 역순으로 해제\n- 미등록 타입은 만들지 않고 예외. 순환 참조는 요청 경로가 담긴 예외\n- v1에서는: 없음(static 직접 참조)\n\n![DI Architecture Diagram](../Docs/UML/Current_DI.png)\n- 코드: `com.ktech.di/Runtime/` (Container, Scope, Registration …)\n\n### Data\n- 기획 엑셀을 `TableConverter`가 MessagePack 바이트 테이블과 C# 코드로 바꿉니다. 게임 폴더에 생기는 것은 생성 코드와 손으로 쓰는 partial 테이블 파일뿐입니다.\n\n![Data Pipeline Diagram](../Docs/UML/Current_DataPipeline.png)\n\n- 생성되는 코드: 엑셀 시트 하나가 테이블 클래스 하나(`MonsterTable`, 행은 `TdMonster`)가 됩니다. 테이블 전체 클래스 `GameTables`가 이 테이블들을 속성(`Monster`, `Level` …)으로 갖고, 게임은 `_tables.Monster`처럼 꺼내 씁니다.\n- 패치보다 먼저 써야 하는 테이블(변환기에서 \"패치 전\"으로 체크한 파일의 시트)은 `GameTables` 대신 `PrePatchTables`에 들어가고, 바이트는 빌드에 포함되는 Resources에 놓입니다.\n- 그 밖에 enum, 문자열 키 상수(`*Keys`)가 생성됩니다.\n- 프로그래머는 partial 파일에서 키 열(`[TableKey]`)과 다른 기준 조회용 캐시(`OnCreateCache`)만 씁니다. 변환기가 이 파일을 읽어 코드 생성에 반영하므로 실행 중 리플렉션이 없습니다.\n\n![Data Architecture Diagram](../Docs/UML/Current_Data.png)\n\n- 로드: 패치 전 테이블은 빌드에 든 Resources에서, 나머지는 패치 뒤 Addressables에서 받습니다.\n- `TableLoader`는 칸 4개가 테이블을 하나씩 가져가 **작업 스레드**에서 역직렬화와 키 사전을 만들고, 메인 스레드에서 바이트를 바로 놓습니다. 메모리에 있는 바이트는 칸 수만큼이라 최고점이 낮습니다.\n- 조회: `_tables.Monster.Get(1001)`, `_tables.Const.MAX_INVENTORY_COUNT`. 문자열 키는 생성된 상수로 적어 오타가 컴파일 오류로 잡힙니다.\n\n![Data Load Sequence Diagram](../Docs/UML/Current_DataLoad.png)\n\n- v1에서는: `[TableName]` 리플렉션, 메인 스레드에서 라벨 일괄 로드\n- 코드: `com.ktech.data/Runtime/DataTable.cs`, `KeyedDataTable.cs`, `TableKeyAttribute.cs`, `Unity/TableLoader.cs`\n\n### UI\n- `UIManager`가 주소 테이블에서 주소를 찾아 열고, **UI마다 리소스 스코프와 DI 자식 스코프**를 열어 주입. 닫으면 두 스코프를 해제\n- 층 캔버스 7개: Hud, Window, Popup, Wait, MessageBox, Floating, Toast. 윈도우가 열리면 HUD 층을 끄고 맨 위 윈도우만 보임\n- 윈도우와 팝업을 타입으로 나눠 엶(`OpenWindow<T>`, `OpenPopup<T>`). 팝업은 주인 UI가 닫히면 함께 닫힘\n- 뒤로 가기 처리 순서를 패키지가 정함(운반 취소 → 대기 → 메시지박스 → 팝업 → 윈도우)\n- 위젯 수명: `UIWidgetBase` → `UIBase` → `UIWindowBase`, `UIPopupBase`. 켜질 때 연결한 구독은 꺼질 때 자동 해제\n- v1에서는: `UIContainer`가 열고 `Destroy`로 닫음, 씬 변경 시 전부 닫음, 리소스 해제는 따로 챙김\n- 코드: `com.ktech.ui/Runtime/UGUI/UIManager.cs`, `UIScopeInstaller.cs`, `UIWidgetBase.cs`, `UIBase.cs`\n\n![UI Architecture Diagram](../Docs/UML/Current_UI.png)\n\n### Resource\n- `IResourceService.CreateScope`로 연 스코프가 에셋, 인스턴스, 풀, 아틀라스 스프라이트를 **소유**\n- 주소 하나에 에셋 핸들 하나. 같은 주소를 여러 번 로드해도 공급자 로드는 한 번\n- 스코프를 닫으면 풀 → 스프라이트 → 인스턴스 → 에셋 순으로 전부 해제\n- 시작할 때 테이블이 가리키는 주소가 모두 있는지 미리 검사\n- Addressables는 어댑터(`AddressablesAssetSource`)로 분리. 핵심 코드는 Addressables를 모름\n- v1에서는: `ResourceContainer`가 풀 대여, 반납을 모았지만 해제 시점은 호출하는 쪽이 챙김\n- 코드: `com.ktech.resource/Runtime/ResourceScope.cs`, `ResourceScope.Pool.cs`, `PrefabPool.cs`, `Addressables/AddressablesAssetSource.cs`\n\n![Resource Architecture Diagram](../Docs/UML/Current_Resource.png)\n\n스코프는 쓰는 쪽의 수명에 맞춰 열고 닫습니다.\n\n| 수명 | 여는 곳 | 닫는 곳 | 넣는 것 |\n|---|---|---|---|\n| 앱 | 루트 매니저 `Initialize` | 앱 종료 | 사운드 믹서, 공용 UI 아틀라스, 공용 이펙트 풀 |\n| 스테이지, 씬 | 스테이지 매니저 `OnLoadAsync` 또는 `Initialize` | `OnRelease` | 배경, 몬스터 프리팹, 스테이지 이펙트 풀 |\n| UI 하나 | `UIManager`가 UI를 열 때 | UI를 닫을 때 | 그 화면에서만 쓰는 이미지, 언어별 이미지 |\n\nUI 하나의 스코프가 열리고 닫히는 흐름입니다. 창 코드는 `[Inject]`로 자기 스코프를 받아 쓰고, 해제는 신경 쓰지 않습니다.\n\n![Resource Scope Usage Diagram](../Docs/UML/Current_ResourceUsage.png)\n\n"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+const GH='https://github.com/Kimdaeyoo/unity-client-architecture';
+const D=JSON.parse(document.getElementById('data').textContent);
+const ORDER=['overview','v1','v2'];
+const TITLE={overview:'Overview',v1:'v1 — Previous Architecture',v2:'v2 — Current Architecture'};
+const PAGE_OF={'README.md':'overview','Scripts/README.md':'v1','Packages/README.md':'v2'};
+function norm(p){const o=[];for(const s of p.split('/')){if(!s||s=='.')continue;if(s=='..')o.pop();else o.push(s)}return o.join('/')}
+function slug(t){return t.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}
+function render(k){
+  const p=D[k]||D.overview; k=D[k]?k:'overview';
+  const v=document.getElementById('view');
+  v.innerHTML=marked.parse(p.md,{gfm:true});
+  const dir=p.dir?p.dir+'/':'';
+  v.querySelectorAll('img').forEach(im=>{const s=im.getAttribute('src')||'';if(!/^https?:/.test(s))im.src='img/'+s.split('/').pop();});
+  v.querySelectorAll('a[href]').forEach(a=>{
+    const h=a.getAttribute('href');if(/^(https?:|#|mailto:)/.test(h))return;
+    const t=norm(dir+h.split('#')[0]);
+    if(PAGE_OF[t]){a.href='#'+PAGE_OF[t];return}
+    const isFile=/\.(cs|md|asmdef|png|gif|jpg|puml|mp4|json)$/i.test(t);
+    a.href=GH+(isFile?'/blob/main/':'/tree/main/')+t;a.target='_blank';a.rel='noopener';
+  });
+  // 목차
+  const hs=[...v.querySelectorAll('h2,h3')];
+  hs.forEach(h=>h.id=slug(h.textContent));
+  document.getElementById('toc').innerHTML=hs.length?'<b>이 페이지</b>'+hs.map(h=>`<a class="${h.tagName.toLowerCase()}" href="#${k}/${h.id}">${h.textContent}</a>`).join(''):'';
+  // 이전, 다음
+  const i=ORDER.indexOf(k),pv=ORDER[i-1],nx=ORDER[i+1];
+  v.insertAdjacentHTML('beforeend',`<nav class="pager">${pv?`<a href="#${pv}"><small>← 이전</small>${TITLE[pv]}</a>`:''}${nx?`<a class="next" href="#${nx}"><small>다음 →</small>${TITLE[nx]}</a>`:''}</nav>`);
+  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.k==k)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  document.title=TITLE[k]+' · Unity Client Portfolio';
+}
+let cur=null;
+function route(){
+  const [k,sec]=location.hash.slice(1).split('/');
+  const key=D[k]?k:'overview';
+  if(key!==cur){render(key);cur=key;if(!sec)window.scrollTo(0,0)}
+  if(sec){const el=document.getElementById(sec);el&&el.scrollIntoView()}
+}
+addEventListener('hashchange',route);route();
+// 목차 강조
+addEventListener('scroll',()=>{const links=[...document.querySelectorAll('.toc a')];let on=null;for(const a of links){const el=document.getElementById(a.hash.split('/')[1]);if(el&&el.getBoundingClientRect().top<140)on=a}links.forEach(a=>a.classList.toggle('on',a===on))},{passive:true});
+// 그림 확대
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const im=e.target.closest('.md img');if(im){lb.querySelector('img').src=im.src;lb.hidden=false}});
+lb.addEventListener('click',()=>lb.hidden=true);
+addEventListener('keydown',e=>{if(e.key=='Escape')lb.hidden=true});
+</script>
+</body>
+</html>
