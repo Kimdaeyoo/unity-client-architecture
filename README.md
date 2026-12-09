@@ -61,11 +61,11 @@ Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라�
 </tr>
 <tr>
 <td><img src="Docs/Demo/hero-history.gif" alt="Hero History 플레이 장면(마을, 전투, 다리 밑 오리, 밤, 비)"></td>
-<td align="center">영상 추가 예정</td>
+<td><img src="Docs/Demo/bm.gif" alt="BM 아웃게임 UI 시안과 경기 뷰어(홈런, 2루타, 안타, 호수비, 병살타)"></td>
 </tr>
 <tr>
 <td>전체 영상 (HD): <a href="https://raw.githubusercontent.com/Kimdaeyoo/unity-client-architecture/main/Docs/Demo/side-project-demo.mp4">GitHub에서 보기</a><br>백업: <a href="https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing">Google Drive에서 보기</a></td>
-<td></td>
+<td>아웃게임 UI 시안(시작, 허브, 1군 엔트리, 라인업, 경기 연결) → 경기 뷰어(홈런, 2루타, 안타, 점프 캐치, 다이빙 캐치, 병살타)</td>
 </tr>
 </table>
 
