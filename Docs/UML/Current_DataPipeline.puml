@@ -1,0 +1,51 @@
+@startuml
+title Data Pipeline Diagram
+set separator none
+
+package "Tools/TableConverter" {
+  class Converter <<static>> {
+    +ConversionResult Convert(ConverterConfig InConfig, ...)
+  }
+  class TableBytesWriter <<static>> {
+    +byte[] Write(TargetTable InTable)
+  }
+  class CodeGenerator <<static>> {
+    +Dictionary<string, string> Generate(ConverterConfig, List<TargetTable>, ...)
+  }
+}
+
+package "생성 코드 (*.g.cs, 사용 예)" {
+  class GameTables <<테이블 전체, 패치 후>> {
+    +MonsterTable Monster
+    +LevelTable Level
+    +ConstTable Const
+  }
+  class PrePatchTables <<테이블 전체, 패치 전>>
+  class MonsterTable <<시트 하나 = 테이블 하나>>
+  class LevelTable <<시트 하나 = 테이블 하나>>
+  class "*Table" as PreTable <<"패치 전" 파일의 시트>>
+  class TdMonster <<행 하나>>
+  class "EGrade, MonsterKeys" as Defines <<enum, 문자열 키 상수>>
+}
+
+package "바이트 (table_*.bytes)" {
+  class PrePatchBytes <<Resources, 패치 전>>
+  class PatchBytes <<Addressables, 패치 후>>
+}
+
+Converter --> TableBytesWriter : 바이트 쓰기
+Converter --> CodeGenerator : 코드 생성
+CodeGenerator ..> GameTables
+CodeGenerator ..> PrePatchTables
+CodeGenerator ..> Defines
+
+GameTables *-- MonsterTable
+GameTables *-- LevelTable
+PrePatchTables *-- PreTable
+MonsterTable o-- TdMonster : 행
+
+TableBytesWriter ..> PrePatchBytes
+TableBytesWriter ..> PatchBytes
+PrePatchBytes <.. PrePatchTables : 로드
+PatchBytes <.. GameTables : 로드
+@enduml

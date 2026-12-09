@@ -1,0 +1,31 @@
+@startuml
+title Data Load Sequence Diagram
+hide footbox
+
+participant "루트 인스톨러\n(사용 예)" as IN
+participant TableLoader as TL
+participant "IAsyncTableSource" as SRC
+participant "작업 스레드" as TH
+participant GameTables as GT
+participant "매니저\n(사용 예)" as MG
+
+IN -> GT : new GameTables()\nRegisterInstance(앱 수명)
+
+== 패치 전: 빌드에 든 테이블 ==
+IN -> TL : LoadAsync(PrePatchTables, ResourcesTableSource)
+
+== 패치 후: 나머지 테이블 ==
+IN -> TL : LoadAsync(GameTables, AddressablesTableSource)
+loop 칸 4개가 남은 테이블을 하나씩 처리
+  TL -> SRC : 테이블 바이트 받기 (메인 스레드)
+  TL -> TH : 머리 확인, 역직렬화, 키 사전 생성
+  TH --> TL : 테이블
+  TL -> GT : 자리에 넣기, 바이트 해제 (메인 스레드)
+end
+TL -> GT : OnCreateCache (모든 테이블이 있는 상태에서 한 번)
+
+== 게임에서 조회 ==
+MG -> GT : _tables.Monster.Get(1001)
+MG -> GT : _tables.Const.MAX_INVENTORY_COUNT
+note right of GT : 키는 생성된 상수로\n(MessageBoxKeys.QUIT_CONFIRM)\n오타는 컴파일 오류
+@enduml

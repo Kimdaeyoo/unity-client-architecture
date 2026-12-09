@@ -1,86 +1,82 @@
-# Unity Game Architecture (Portfolio)
+# Unity Client Portfolio
 
-Unity 기반 게임 클라이언트 **아키텍처 설계 포트폴리오**입니다.
+Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라이언트 아키텍처(v1 → v2)와 참여한 프로젝트를 정리했습니다.
 
-Context / Container 구조와 Addressables, UniTask를 활용해 **확장성과 유지보수성**을 목표로 설계했습니다.
+## Architecture
 
----
+- **v1 (`Scripts/`)**: 이전에 설계한 아키텍처. Context 계층 아래 월드, 엔티티, UI, 리소스 컨테이너
+- **v2 (`Packages/`)**: 현재 아키텍처. 장르와 상관없이 새 프로젝트의 뼈대로 쓰려고 만든 개인 UPM 패키지 발췌. v1의 한계(계층 규칙을 사람이 지켜야 함)를 어셈블리, 계약, 스코프로 막음
 
-## Key Architecture
-
-**Entry**
-
-* `GameManager` : Unity Lifecycle 단일 진입점
-
-**Context Layer**
-
-* `SystemContext` : Addressables 래핑, 리소스 로딩/해제
-* `RepositoryContext` : 테이블 데이터
-* `LogicContext` : 게임 로직 허브 (Scene / Entity / UI / World)
-
----
-
-## Core Systems
-
-**Data / Repository**
-
-* Attribute 기반 테이블 매핑
-* Dictionary 캐싱
-
-**Entity / World**
-
-* Player / Enemy 분리 구조
-* Move / Render / Sight 모듈화
-* Object Pooling 적용
-
-**UI**
-
-* Panel / Popup / Widget 계층화
-* Async UI 로딩
-* Scene 변경 시 자동 정리
-
----
-
-## Technical Stack
-
-* Unity / C#
-* UniTask (Async)
-* Addressables
-* Container & Data-Driven Pattern
-
----
-
-## Demo
-
-**사이드 프로젝트**
-
-![사이드 프로젝트 데모](Docs/Demo/demo-preview.gif)
-
-| | |
+| 페이지 | 내용 |
 |---|---|
-| **전체 영상 (HD)** | [GitHub에서 보기](https://raw.githubusercontent.com/Kimdaeyoo/unity-client-architecture/main/Docs/Demo/side-project-demo.mp4) |
-| **백업** | [Google Drive에서 보기](https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing) |
+| **[1. v1 — Previous Architecture](Scripts/README.md)** | Key Architecture, Core Systems(Data, Entity/World, UI, Resource), 설계 결정과 한계 |
+| **[2. v2 — Current Architecture (Packages)](Packages/README.md)** | Packages(app, di, resource, data, ui 등 14개), Key Architecture, Core Systems(DI, Data, UI, Resource) |
 
-> GitHub README는 저장소 내 `<video>` 태그를 지원하지 않아, 미리보기는 GIF로 표시합니다.
+### What Changed
 
----
+| | v1 (Previous) | v2 (Current) |
+|---|---|---|
+| 시작점 | `GameManager`가 Context를 순서대로 호출 | `CompositionRoot` + `ContextRunner`, 단계마다 전 Context를 끝까지 돌고 다음 단계 |
+| Context 접근 | static 전역 프로퍼티 | 생성자로 받은 계약(인터페이스)만 사용, static 접근점 없음 |
+| 계층 규칙 | 구두 규칙 | asmdef 참조와 패키지 의존 방향으로 강제 |
+| 생명주기 호출 | 메서드 이름 문자열 + 리플렉션 | `IContext`, `IManager` 인터페이스 |
+| 의존 연결 | 직접 참조 | DI 컨테이너, 수명 경계마다 스코프 |
+| 리소스 수명 | 풀 컨트롤러, 해제는 호출하는 쪽이 챙김 | 스코프가 소유, 스코프를 닫으면 전부 해제 |
+| 테이블 로드 | `[TableName]` 리플렉션, 라벨 일괄 로드 | 생성 코드 `TableSet`, 표 단위 작업 스레드 로드, 동시 수 제한 |
+| UI | `UIContainer`가 열고 닫음, 씬 변경 시 전부 닫음 | `UIManager`가 UI마다 리소스 스코프와 DI 자식 스코프를 열고, 닫으면 둘 다 해제 |
+| 로그 | `Debugger` | `KLog`, 릴리스 빌드에서 호출문째 제거 |
+
+### Technical Stack
+
+| | v1 (`Scripts/`) | v2 (`Packages/`) |
+|---|---|---|
+| 외부 라이브러리 | Unity, C#, UniTask, UniRx, DOTween, Addressables, MessagePack | Unity, C#, UniTask, R3, ZString, ZLinq, LitMotion, MessagePack, Addressables |
+| 직접 만든 것 | Context 계층과 생명주기 전달, 속성 기반 테이블 로더, 엔티티 구조와 월드 이벤트 흐름, 풀링 컨트롤러, UI 베이스 계층 | 앱 시작점과 단계 규칙, DI 컨테이너와 스코프, 리소스 스코프, 테이블 로더, UI 매니저, 로거 |
+
+> v1은 2021년부터 실무 프로젝트에 적용하며 개선해 온 구조를 개인 프로젝트에서 재정립한 아키텍처입니다.<br>
+> v2는 2026년 실무 설계와 같은 방향을 장르에 구애받지 않는 재사용 프레임워크로 고도화해, 개인 패키지로 구축했습니다.
+
+## Projects
+
+### Personal Projects
+
+<table>
+<tr>
+<th width="50%">제일검키우기 (2020, 출시) — 방치형 RPG</th>
+<th width="50%">Project Hero (2021) — 방치형 RPG</th>
+</tr>
+<tr>
+<td><img src="Docs/Demo/sword-master.gif" alt="제일검키우기 플레이 장면(전투, 동료 뽑기, 파티 전투)"></td>
+<td><img src="Docs/Demo/project-hero.gif" alt="Project Hero 플레이 장면"></td>
+</tr>
+<tr>
+<td>전체 영상: <a href="https://www.youtube.com/watch?v=zciRuyDtBPw">YouTube 1</a>, <a href="https://www.youtube.com/watch?v=lxrE2L9R3Rc">YouTube 2</a></td>
+<td>전체 영상: <a href="https://blog.naver.com/kimdaeyoo_/222407238323">블로그</a></td>
+</tr>
+<tr>
+<th width="50%">v1: Hero History (2024) — 스토리 중심 액션 어드벤처 RPG</th>
+<th width="50%">v2: BM (2026) — 야구 매니저</th>
+</tr>
+<tr>
+<td><img src="Docs/Demo/demo-preview.gif" alt="v1 구조로 만든 게임 데모"></td>
+<td align="center">영상 추가 예정</td>
+</tr>
+<tr>
+<td>전체 영상 (HD): <a href="https://raw.githubusercontent.com/Kimdaeyoo/unity-client-architecture/main/Docs/Demo/side-project-demo.mp4">GitHub에서 보기</a><br>백업: <a href="https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing">Google Drive에서 보기</a></td>
+<td></td>
+</tr>
+</table>
+
+### Company Projects
+
+| 프로젝트 | 장르 | 링크 |
+|---|---|---|
+| 쿠킹타워 솔리테어 | 솔리테어 카드 | [블로그 영상](https://blog.naver.com/kimdaeyoo_/221572734595) |
+| 마이아이돌 | 꾸미기 | [블로그 영상](https://blog.naver.com/kimdaeyoo_/221572747276) |
+| NEO SAGA | SLG | [APKPure](https://apkpure.com/kr/neo-saga-prologue-edition/com.mojitogames.neo) |
+| 로한2 | MMO RPG | [Google Play](https://play.google.com/store/apps/details?id=com.playwith.rohan2.kr&hl=ko) |
+| 키링키우기 | 방치형 | [Google Play](https://play.google.com/store/apps/details?id=com.ex2games.keyring&hl=ko) |
 
 ## Tech Blog
 
-[▶ 과거 기술 블로그 ] ▶️ [ https://blog.naver.com/kimdaeyoo_ ]
-
----
-
-## Purpose
-
-이 저장소는 단순 기능 구현이 아닌,
-
-* **실서비스 확장을 고려한 구조 설계**
-* **팀 단위 협업을 전제로 한 책임 분리**
-* **장기 유지보수 가능한 Unity 아키텍처**
-
-를 목표로 구성되었습니다.
-
-> Unity 클라이언트 구조 설계 역량과 시스템 사고 방식을 보여주기 위한 포트폴리오입니다.
-
-> UML 다이어그램은 `/Docs/UML` 경로에 포함되어 있습니다.
+과거 기술 블로그: [blog.naver.com/kimdaeyoo_](https://blog.naver.com/kimdaeyoo_)

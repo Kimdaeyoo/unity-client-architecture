@@ -1,0 +1,55 @@
+@startuml
+title Data Architecture Diagram
+set separator none
+
+package "KTech.Data" {
+  abstract class TableSet {
+    +bool IsLoaded
+    +Action<string> OnMissingKey
+    +public Result Load(ITableSource InSource)
+    #protected abstract void AssignTable(int InIndex, DataTableBase InTable)
+    #protected abstract void CreateCaches()
+  }
+  abstract class "DataTable<TRow>" as DataTable {
+    +IReadOnlyList<TRow> All
+  }
+  abstract class "KeyedDataTable<TKey, TRow>" as KeyedDataTable {
+    +public TRow Get(TKey InKey)
+    +public bool TryGet(TKey InKey, out TRow OutRow)
+  }
+  class TableKeyAttribute
+}
+
+package "KTech.Data.Unity / Addressables" {
+  class TableLoader {
+    +public async UniTask<Result> LoadAsync(TableSet, IAsyncTableSource, IProgress<float>, CancellationToken)
+  }
+  interface IAsyncTableSource
+  class ResourcesTableSource
+  class AddressablesTableSource
+}
+
+package "생성 코드 (사용 예)" {
+  class GameTables <<생성>> {
+    +MonsterTable Monster
+    +LevelTable Level
+    +ConstTable Const
+  }
+  class MonsterTable <<생성 + partial>> {
+    +GetByGroup(uint InGroup)
+    -partial void OnCreateCache(GameTables InTables)
+  }
+  class TdMonster <<생성 행>>
+}
+
+TableSet <|-- GameTables
+DataTable <|-- KeyedDataTable
+KeyedDataTable <|-- MonsterTable
+GameTables o-- MonsterTable
+MonsterTable o-- TdMonster
+TableKeyAttribute ..> MonsterTable : 키 열 지정
+TableLoader ..> TableSet : 로드
+TableLoader --> IAsyncTableSource
+IAsyncTableSource <|.. ResourcesTableSource : 패치 전
+IAsyncTableSource <|.. AddressablesTableSource : 패치 후
+@enduml

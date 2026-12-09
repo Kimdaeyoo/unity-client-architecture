@@ -1,0 +1,27 @@
+@startuml
+title Resource Scope Usage Diagram
+hide footbox
+
+participant UIManager as UM
+participant IResourceService as RSV
+participant "ResourceScope\n(UI 하나)" as SC
+participant "자식 Scope (DI)" as CS
+participant "UIShopWindow\n(사용 예)" as W
+
+== 열기: OpenWindow<UIShopWindow>() ==
+UM -> RSV : CreateScope()
+RSV --> UM : IResourceScope
+UM -> SC : TryInstantiate(UI 프리팹 주소)
+UM -> CS : CreateChild(UIScopeInstaller)\nIResourceScope 등록
+CS -> W : [Inject] IResourceScope _scope
+UM -> W : OnOpened()
+
+== 사용 ==
+W -> SC : TryLoadAsset<Texture2D>(배너 주소)
+note right of SC : 주소당 핸들 하나\n같은 주소는 다시 로드하지 않음
+
+== 닫기: Close(window) ==
+UM -> CS : Dispose()
+UM -> SC : Dispose()
+note right of SC : 풀 → 스프라이트 → 인스턴스 → 에셋 순으로\n이 UI에서 로드한 것 전부 해제
+@enduml

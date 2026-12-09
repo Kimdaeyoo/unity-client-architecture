@@ -1,0 +1,65 @@
+@startuml
+title UI Architecture Diagram
+
+class UIManager {
+  +public T OpenWindow<T>(Action<T> InSetup)
+  +public T OpenPopup<T>(Action<T> InSetup, bool InIsOwned)
+  +public bool Close(UIBase InUI)
+  +public void CloseAll()
+  +public bool HandleBack()
+}
+
+class OpenedUI {
+  +UIBase UI
+  +UIBase Owner
+  +Scope ChildScope
+  +IResourceScope ResourceScope
+}
+
+class UIRoot {
+  +public Canvas GetCanvas(ECanvasLayer InLayer)
+  +public void SetHudShown(bool InIsShown)
+}
+
+enum ECanvasLayer {
+  Hud
+  Window
+  Popup
+  Wait
+  MessageBox
+  Floating
+  Toast
+}
+
+class UIScopeInstaller {
+  +public void Install(ContainerBuilder InBuilder)
+}
+
+abstract class UIWidgetBase {
+  +protected virtual void Initialize()
+  +protected virtual void BindUIEvent()
+  +protected virtual void UnbindUIEvent()
+  +protected virtual void Terminate()
+  +protected void AddBinding(IDisposable InBinding)
+}
+
+abstract class UIBase {
+  +public void Close()
+  +public void SetCloseLocked(bool InIsLocked)
+  +public UniTask WaitForCloseAsync(...)
+  +protected virtual void OnOpened()
+  +protected virtual void OnClosed()
+}
+
+abstract class UIWindowBase
+abstract class UIPopupBase
+
+UIManager *-- OpenedUI : 연 UI마다
+UIManager --> UIRoot
+UIRoot --> ECanvasLayer
+OpenedUI ..> UIScopeInstaller : 자식 Scope 등록
+UIWidgetBase <|-- UIBase
+UIBase <|-- UIWindowBase
+UIBase <|-- UIPopupBase
+OpenedUI --> UIBase
+@enduml

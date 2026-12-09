@@ -1,0 +1,40 @@
+@startuml
+title Context Boot Sequence Diagram
+hide footbox
+
+participant GameManager as GM
+participant ContextRunner as RN
+participant SystemContext as S
+participant RepositoryContext as R
+participant LogicContext as L
+participant ManagerGroup as MG
+
+GM -> GM : Awake: CreateContexts()\n[System, Repository, Logic]
+GM -> RN : Start: RunBootAsync()
+
+== 1. 로드 (하나씩 기다림) ==
+RN -> S : OnLoadAsync
+RN -> R : OnLoadAsync
+RN -> L : OnLoadAsync
+L -> L : Scope.CreateRoot(LogicInstaller)
+L -> MG : new ManagerGroup(매니저 목록)
+L -> MG : LoadAsync
+
+== 2. 초기화 (전원) ==
+RN -> S : Initialize
+RN -> R : Initialize
+RN -> L : Initialize
+L -> MG : Initialize → BindEvent
+
+== 3. 진입 (하나씩 기다림) ==
+RN -> S : OnEnterAsync
+RN -> R : OnEnterAsync
+RN -> L : OnEnterAsync
+L -> MG : EnterAsync (씬 전환 등)
+
+== 해제 (OnDestroy, 역순) ==
+GM -> RN : Release()
+RN -> L : OnRelease (매니저 해제 → Scope.Dispose)
+RN -> R : OnRelease
+RN -> S : OnRelease
+@enduml

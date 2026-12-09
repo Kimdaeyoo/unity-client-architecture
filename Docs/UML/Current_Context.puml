@@ -1,0 +1,53 @@
+@startuml
+title Context Architecture Diagram
+
+abstract class CompositionRoot {
+  +protected abstract IReadOnlyList<IContext> CreateContexts()
+  +protected virtual void OnBootProgress(float InProgress)
+  +protected virtual void OnBootFailed(Exception InException)
+}
+class ContextRunner {
+  +public async UniTask RunBootAsync(...)
+  +public void Update()
+  +public void Release()
+}
+interface IContext {
+  +UniTask OnLoadAsync(CancellationToken)
+  +void Initialize()
+  +UniTask OnEnterAsync(CancellationToken)
+  +void Update()
+  +void OnRelease()
+}
+class ManagerGroup {
+  +public async UniTask LoadAsync(...)
+  +public void Initialize()
+  +public async UniTask EnterAsync(...)
+  +public void Release()
+}
+interface IManager
+
+class GameManager <<게임 쪽 예>> {
+  #IReadOnlyList<IContext> CreateContexts()
+}
+class SystemContext <<게임 쪽 예>>
+class RepositoryContext <<게임 쪽 예>>
+class LogicContext <<게임 쪽 예>> {
+  -Scope _scope
+  -ManagerGroup _managers
+  +LogicContext(ISystemCapabilities, IRepositoryReader, ...)
+}
+class InventoryManager <<게임 쪽 예>>
+class UIManager
+
+CompositionRoot <|-- GameManager
+CompositionRoot *-- ContextRunner
+GameManager ..> IContext : CreateContexts()\n[System, Repository, Logic] 순서로 new
+ContextRunner o-- "1..*" IContext : 목록 순서대로\n로드 → 초기화 → 진입
+IContext <|.. SystemContext
+IContext <|.. RepositoryContext
+IContext <|.. LogicContext
+LogicContext *-- ManagerGroup : OnLoadAsync에서\nScope.CreateRoot 후 생성
+ManagerGroup o-- "1..*" IManager
+IManager <|.. InventoryManager
+IManager <|.. UIManager
+@enduml

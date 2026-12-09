@@ -1,0 +1,51 @@
+@startuml
+title GameManager Architecture Diagram
+
+class GameManager {
+  -void Awake()
+  -void Start()
+  -void Update()
+  -void FixedUpdate()
+  --
+  -void OnAwake()
+  -void OnStart()
+  -async UniTaskVoid OnStartAsync()
+}
+
+class SystemContext {
+  +AddressableSystem ADDRESSABLE
+  +void OnAwake()
+  +void RemoveResourceLocator()
+}
+
+class RepositoryContext {
+  +Table TABLE
+  +void OnAwake()
+  +async UniTask OnStartAsync()
+  +async UniTask LoadAsync()
+}
+
+class LogicContext {
+  +Container CONTAINER
+  +void OnAwake()
+  +void OnStart()
+  +void OnClear()
+  +void OnFixedUpdate()
+  +void OnUpdate()
+}
+
+class "SceneContainer" as SC
+class "GameWorldContainer" as GW
+class "EntityContainer" as EC
+class "UIContainer" as UC
+class "ResourceContainer" as RC
+
+GameManager --> SystemContext : 1. OnAwake
+GameManager --> RepositoryContext : 2. OnAwake / OnStartAsync
+GameManager --> LogicContext : 3. OnAwake / OnStart / Update
+LogicContext *-- SC
+LogicContext *-- GW
+LogicContext *-- EC
+LogicContext *-- UC
+LogicContext *-- RC
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+title Resource Architecture Diagram
+
+interface IResourceService {
+  +IResourceScope CreateScope()
+  +UniTask ValidateAsync(IReadOnlyList<string> InAddresses, ...)
+}
+
+interface IResourceScope {
+  +TAsset LoadAsset<TAsset>(string InAddress)
+  +void Release(string InAddress)
+  +GameObject Instantiate(string InAddress, Transform InParent)
+  +void ReleaseInstance(GameObject InInstance)
+  +bool TryGetSprite(string InAtlasAddress, string InSpriteName, out Sprite)
+  +bool TryRentFromPool(string InAddress, Transform InParent, out GameObject)
+  +void ReturnToPool(GameObject InInstance)
+  +UniTask PreloadAsync(string InLabel, ...)
+  +void Dispose()
+}
+
+class ResourceScope {
+  -Dictionary<string, AssetEntry> _entries
+  -Dictionary<GameObject, AssetEntry> _instanceEntries
+}
+
+class AssetEntry {
+  +string Address
+  +IAssetHandle Handle
+  +int ReferenceCount
+}
+
+class PrefabPool {
+  +public bool TryRent(Transform InParent, out GameObject)
+  +public void Return(GameObject InInstance)
+  +public void Prewarm(int InCount)
+  +public void DestroyAll()
+}
+
+interface IAssetSource {
+  +IAssetHandle Load<TAsset>(string InAddress)
+  +UniTask FindAddressesAsync(string InLabel, ...)
+}
+
+class AddressablesAssetSource
+
+IResourceService ..> IResourceScope : CreateScope
+IResourceScope <|.. ResourceScope
+ResourceScope o-- AssetEntry : 주소당 1개
+ResourceScope o-- PrefabPool
+ResourceScope --> IAssetSource
+IAssetSource <|.. AddressablesAssetSource
+@enduml

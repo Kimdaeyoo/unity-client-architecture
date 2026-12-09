@@ -1,0 +1,58 @@
+@startuml
+title DI Architecture Diagram
+
+class Scope {
+  -Container _container
+  +public static Scope CreateRoot(IInstaller InInstaller)
+  +public Scope CreateChild(IInstaller InInstaller)
+  +public T Resolve<T>()
+  +public void Inject(object InInstance)
+  +public void InjectGameObject(GameObject InRoot)
+  +public IReadOnlyList<string> VerifyAll()
+  +public void Dispose()
+}
+
+interface IInstaller {
+  +void Install(ContainerBuilder InBuilder)
+}
+
+class ContainerBuilder {
+  +public RegistrationBuilder Register<T>(ELifetime InLifetime)
+  +public RegistrationBuilder RegisterInstance<T>(T InInstance)
+  +public RegistrationBuilder RegisterComponent<T>(T InComponent)
+  +public RegistrationBuilder RegisterEntryPoint<T>(...)
+}
+
+class RegistrationBuilder {
+  +public RegistrationBuilder As<TContract>()
+}
+
+class Container {
+  +public T Resolve<T>()
+  +public object Resolve(Type InType)
+  +public void Inject(object InInstance)
+  +public void Dispose()
+}
+
+class Registration {
+  +Type ImplementationType
+  +ELifetime Lifetime
+  +IReadOnlyList<Type> ContractTypes
+  +public object SpawnInstance(Container InResolver)
+}
+
+enum ELifetime {
+  Transient
+  Singleton
+  Scoped
+}
+
+Scope *-- Container
+Scope ..> IInstaller : 등록 받음
+IInstaller ..> ContainerBuilder
+ContainerBuilder *-- RegistrationBuilder
+ContainerBuilder ..> Container : 등록 → 생성
+Container o-- Registration
+Registration --> ELifetime
+Container --> Container : 부모
+@enduml

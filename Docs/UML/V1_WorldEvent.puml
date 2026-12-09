@@ -1,0 +1,43 @@
+@startuml
+title World Event Architecture Diagram
+
+class EntityPlayer {
+  +IObservable SightStream
+  +IObservable AttackStream
+}
+
+class MapContainer {
+  +IObservable CreateMapStream
+  +IObservable RemoveMapStream
+  +void InstantiateMaps(sightData)
+}
+
+class SpawnContainer {
+  +IObservable SpawnStream
+  +void Instantiate(int mapIndex)
+  +void OnRemoveSpawnPoints(int mapIndex)
+}
+
+class EntityContainer {
+  +EntityEnemy InstantiateEnemy(...)
+  +void OnRemoveEnemies(int mapIndex)
+}
+
+class EntityEnemy {
+  +IObservable DeadStream
+  +IObservable DeadAnimEndStream
+}
+
+class GameWorldContainer {
+  +void Instantiate()
+  -void OnSubscribeSpawnStream()
+}
+
+EntityPlayer --> MapContainer : SightStream\n→ InstantiateMaps
+MapContainer --> SpawnContainer : CreateMapStream\n→ Instantiate
+SpawnContainer --> EntityContainer : SpawnStream\n→ InstantiateEnemy
+MapContainer --> EntityContainer : RemoveMapStream\n→ OnRemoveEnemies
+EntityContainer --> EntityEnemy : 풀에서 대여
+EntityEnemy --> GameWorldContainer : DeadStream → 경험치, 골드\nDeadAnimEndStream → 풀 반납
+GameWorldContainer ..> MapContainer : 구독 연결
+@enduml

@@ -1,0 +1,18 @@
+{
+    "name": "KTech.App",
+    "rootNamespace": "KTech.App",
+    "references": [
+        "GUID:f028d94976cb430da1016cd1764950bf",
+        "GUID:13bbd195bc774cc880e2980b39b2a554",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

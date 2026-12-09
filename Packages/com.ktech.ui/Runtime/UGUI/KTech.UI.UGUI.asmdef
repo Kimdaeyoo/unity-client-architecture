@@ -1,0 +1,30 @@
+{
+    "name": "KTech.UI.UGUI",
+    "rootNamespace": "KTech.UI.UGUI",
+    "references": [
+        "GUID:7d271fd535da4248ab3d3498f6760cbf",
+        "GUID:e51e0fc6aab04cca94c375649462f690",
+        "GUID:13bbd195bc774cc880e2980b39b2a554",
+        "GUID:f028d94976cb430da1016cd1764950bf",
+        "GUID:3b570a5146f9d4f0fa107ed4559471a3",
+        "GUID:3aa1866a824b5472da50fe142777d95f",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:2bafac87e7f4b9b418d9448d219b01ab",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:13286af36b0c4cc58c1e0480ed68b16c",
+        "GUID:14bd2576f41c4986974da2328b842ed8",
+        "GUID:40e0c2d9b4f94de8b14553b884165e4b",
+        "GUID:33661e06c33d31b4c9223810bf503247",
+        "GUID:20de15bd716f4c50bc411351a87eba88",
+        "GUID:7351d5b66ecb4f14959495b63e7e507b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
