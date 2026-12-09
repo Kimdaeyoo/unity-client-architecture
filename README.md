@@ -4,13 +4,15 @@ Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라�
 
 ## Architecture
 
+> **[아키텍처 문서 보기 (v1, v2 탭) →](https://kimdaeyoo.github.io/unity-client-architecture/)**
+
 - **v1 (`Scripts/`)**: 이전에 설계한 아키텍처. Context 계층 아래 월드, 엔티티, UI, 리소스 컨테이너
 - **v2 (`Packages/`)**: 현재 아키텍처. 장르와 상관없이 새 프로젝트의 뼈대로 쓰려고 만든 개인 UPM 패키지 발췌. v1의 한계(계층 규칙을 사람이 지켜야 함)를 어셈블리, 계약, 스코프로 막음
 
 | 페이지 | 내용 |
 |---|---|
-| **[1. v1 — Previous Architecture](Scripts/README.md)** | Key Architecture, Core Systems(Data, Entity/World, UI, Resource), 설계 결정과 한계 |
-| **[2. v2 — Current Architecture (Packages)](Packages/README.md)** | Packages(app, di, resource, data, ui 등 14개), Key Architecture, Core Systems(DI, Data, UI, Resource) |
+| **1. v1 — Previous Architecture**<br>[문서 사이트](https://kimdaeyoo.github.io/unity-client-architecture/#v1), [저장소에서 보기](Scripts/README.md) | Key Architecture, Core Systems(Data, Entity/World, UI, Resource), 설계 결정과 한계 |
+| **2. v2 — Current Architecture (Packages)**<br>[문서 사이트](https://kimdaeyoo.github.io/unity-client-architecture/#v2), [저장소에서 보기](Packages/README.md) | Packages(app, di, resource, data, ui 등 14개), Key Architecture, Core Systems(DI, Data, UI, Resource) |
 
 ### What Changed
 
