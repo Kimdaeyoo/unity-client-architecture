@@ -1,4 +1,4 @@
-[← README](../README.md) · [← 1. v1 — Previous Architecture](../Scripts/README.md) · **2. v2 — Current Architecture (Packages)**
+[← README](../README.md) · [← 1. v1 — Previous Architecture](../Scripts/README.md) · **2. v2 — Current Architecture (Packages)** · [3. v2 — Combat →](../Combat/README.md)
 
 # v2 — Current Architecture (Packages)
 
@@ -111,4 +111,4 @@ UI 하나의 스코프가 열리고 닫히는 흐름입니다. 창 코드는 `[I
 
 ![Resource Scope Usage Diagram](../Docs/UML/Current_ResourceUsage.png)
 
-[← README](../README.md) · [← 1. v1 — Previous Architecture](../Scripts/README.md) · **2. v2 — Current Architecture (Packages)**
+[← README](../README.md) · [← 1. v1 — Previous Architecture](../Scripts/README.md) · **2. v2 — Current Architecture (Packages)** · [3. v2 — Combat →](../Combat/README.md)

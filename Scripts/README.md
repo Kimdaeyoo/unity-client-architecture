@@ -1,4 +1,4 @@
-[← README](../README.md) · **1. v1 — Previous Architecture** · [2. v2 — Current Architecture (Packages) →](../Packages/README.md)
+[← README](../README.md) · **1. v1 — Previous Architecture** · [2. v2 — Current Architecture (Packages) →](../Packages/README.md) · [3. v2 — Combat →](../Combat/README.md)
 
 # v1 — Previous Architecture
 
@@ -29,6 +29,7 @@ UML: [Context](../Docs/UML/Context.png)
 - **Move / Renderer / Sight 모듈화**: 엔티티는 MoveController(이동), Renderer(스프라이트, 피격 셰이더), Sight(시야) 컴포넌트를 조합
 - **Object Pooling**: 적은 Instantiate가 아니라 풀에서 대여(`RentEntityPool`)하고 반납
 - **월드 이벤트 흐름(UniRx 스트림)**: 엔티티는 상태를 스트림으로 알리고, 컨테이너가 구독해 맵, 스폰, 연출에 연결. 엔티티는 맵과 스폰을 직접 알지 않음
+- 이 프로젝트의 전투는 [3. v2 — Combat](../Combat/README.md)에서 다시 설계했습니다.
 
 ![World Event Architecture Diagram](../Docs/UML/V1_WorldEvent.png)
 
@@ -63,4 +64,4 @@ UML: [Context](../Docs/UML/Context.png)
 
 이 한계를 어떻게 막았는지는 다음 페이지에 있습니다.
 
-[← README](../README.md) · **1. v1 — Previous Architecture** · [2. v2 — Current Architecture (Packages) →](../Packages/README.md)
+[← README](../README.md) · **1. v1 — Previous Architecture** · [2. v2 — Current Architecture (Packages) →](../Packages/README.md) · [3. v2 — Combat →](../Combat/README.md)

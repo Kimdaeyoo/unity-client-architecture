@@ -1,0 +1,60 @@
+@startuml
+title Combat Data Diagram
+set separator none
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 120
+
+package "전투 코어 (HH.Combat, 엔진 참조 없음)" {
+  class ActionRuntime {
+    +Step(IActionHitResolver)
+  }
+  class CombatProcessor {
+    +ResolveHit(int InHitNumber)
+  }
+  class CombatStats {
+    -Recalculate()
+  }
+}
+
+package "액션툴 (에디터, 데이터)" {
+  class ActionFile <<.bytes, MessagePack, ms>> {
+    +HitEvent[] Hits
+    +BufferTiming Buffer
+    +MoveKey[] MoveCurve
+    +FxEvent[] Fx
+    +FeedbackEvent[] Feedback
+  }
+  class ActionToolWindow <<EditorWindow>>
+}
+
+package "기획 테이블 (xlsx → 변환, 사용 예)" {
+  class TdSkillHit <<행 하나>> {
+    +long INDEX
+    +EHIT_SHAPE SHAPE
+    +float RADIUS
+  }
+  class TdSkill <<행 하나>> {
+    +long INDEX
+    +TdSkillEffect[] EFFECTS
+  }
+  class TdSkillEffect <<하위 시트 행>> {
+    +long INDEX
+    +long GROUP
+    +EEFFECT_TYPE TYPE
+    +EEFFECT_TRIGGER TRIGGER
+  }
+}
+
+ActionRuntime -[hidden]right- CombatProcessor
+CombatProcessor -[hidden]right- CombatStats
+ActionFile -[hidden]right- ActionToolWindow
+TdSkillHit -[hidden]right- TdSkill
+
+ActionRuntime ..> ActionFile : 재생
+CombatProcessor ..> TdSkillHit : 범위
+CombatStats ..> TdSkill : 능력치, 효과
+ActionToolWindow .left.> ActionFile : 편집, 저장
+ActionToolWindow .right.> TdSkillHit : 엑셀에 쓰기
+TdSkill o-right- TdSkillEffect : GROUP
+@enduml

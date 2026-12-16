@@ -1,0 +1,43 @@
+@startuml
+title Combat Tick (FixedUpdate 1회 = 전투 틱 1회, 1/60초)
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+participant "GameWorldManager" as W
+participant "BattleManager\n(엔진 쪽 루트)" as B
+box "BattleCore (전투 코어, 엔진 참조 없음)" #F7F7F7
+participant "CombatantRegistry\n(목록, 순서, 명령)" as R
+participant "CombatProcessor\n(전투원마다)" as P
+participant "ActionRuntime\n(+ ActionEventResolver)" as A
+participant "DamageApplier" as D
+participant "BattleEvents\n(사건 목록)" as E
+end box
+participant "엔티티 화면\n(IEntityView)" as V
+participant "EffectManager,\nCameraManager" as S
+
+W -> B : Tick()
+B -> B : SyncEntityStates()\n엔진 위치, 이동 입력을 모델에 맞추기
+B -> R : Tick()
+R -> P : 명령 전달(지난 틱에 넣은 입력)
+loop 등록 순서
+  R -> P : TickBattle()
+  P -> P : 이동 판단, 피격 반응, 타이머, 명령 처리
+  P -> A : AdvanceTick() 액션 한 틱
+  opt 이 틱에 Hit 프레임
+    A -> P : ResolveHit(타 번호)
+    P -> D : Apply(데미지) 범위 안 대상마다
+    D -> E : 피해, 사망 쌓기
+    D -> P : 맞은 전투원 OnHitTaken
+    P --> A : 맞은 결과(일반, 치명)
+  end
+  A --> P : 난 일(FX, 흔들림, 히트스톱, 끝)
+  P -> E : 액션, FX, 흔들림, 이동 요청 쌓기
+  P -> P : 스스로 공격 판단(AttackDecider)
+end
+B -> E : NotifyViews() 사건 읽기
+E --> B : 전투원별 사건
+B -> V : 번호로 찾아 직접 호출\n(액션, 피해, 사망, 히트스톱)
+B -> E : NotifyEffects() 사건 읽기
+E --> B : FX, 흔들림 사건
+B -> S : FxStream, ShakeStream.OnNext (R3)\nBindEvent 에서 구독
+B -> E : Clear()
+@enduml

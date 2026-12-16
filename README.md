@@ -1,18 +1,20 @@
 # Unity Client Portfolio
 
-Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라이언트 아키텍처(v1 → v2)와 참여한 프로젝트를 정리했습니다.
+Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라이언트 아키텍처(v1 → v2), 다시 설계한 전투 구조, 참여한 프로젝트를 정리했습니다.
 
 ## Architecture
 
-> **[아키텍처 문서 보기 (v1, v2 탭) →](https://kimdaeyoo.github.io/unity-client-architecture/)**
+> **[아키텍처 문서 보기 (v1, v2, Combat 탭) →](https://kimdaeyoo.github.io/unity-client-architecture/)**
 
 - **v1 (`Scripts/`)**: 이전에 설계한 아키텍처. Context 계층 아래 월드, 엔티티, UI, 리소스 컨테이너
 - **v2 (`Packages/`)**: 현재 아키텍처. 장르와 상관없이 새 프로젝트의 뼈대로 쓰려고 만든 개인 UPM 패키지 발췌. v1의 한계(계층 규칙을 사람이 지켜야 함)를 어셈블리, 계약, 스코프로 막음
+- **v2 (`Combat/`)**: v1 프로젝트를 v2 위로 옮기며 전투를 다시 설계. 시각은 액션툴 데이터, 값은 기획 테이블, 판정은 엔진 없는 코어
 
 | 페이지 | 내용 |
 |---|---|
 | **1. v1 — Previous Architecture**<br>[문서 사이트](https://kimdaeyoo.github.io/unity-client-architecture/#v1), [저장소에서 보기](Scripts/README.md) | Key Architecture, Core Systems(Data, Entity/World, UI, Resource), 설계 결정과 한계 |
 | **2. v2 — Current Architecture (Packages)**<br>[문서 사이트](https://kimdaeyoo.github.io/unity-client-architecture/#v2), [저장소에서 보기](Packages/README.md) | Packages(app, di, resource, data, ui 등 14개), Key Architecture, Core Systems(DI, Data, UI, Resource) |
+| **3. v2 — Combat**<br>[문서 사이트](https://kimdaeyoo.github.io/unity-client-architecture/#combat), [저장소에서 보기](Combat/README.md) | Key Architecture, Core Systems(Tick, Action Data, Skill Effects & Stats, Enemy), 설계 결정과 한계 |
 
 ### What Changed
 
@@ -27,6 +29,7 @@ Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라�
 | 테이블 로드 | `[TableName]` 리플렉션, 라벨 일괄 로드 | 생성 코드 `TableSet`, 표 단위 작업 스레드 로드, 동시 수 제한 |
 | UI | `UIContainer`가 열고 닫음, 씬 변경 시 전부 닫음 | `UIManager`가 UI마다 리소스 스코프와 DI 자식 스코프를 열고, 닫으면 둘 다 해제 |
 | 로그 | `Debugger` | `KLog`, 릴리스 빌드에서 호출문째 제거 |
+| 전투 (Combat) | 엔티티가 판정과 연출을 함께, 애니메이션 이벤트, 전역 `Time.timeScale` 히트스톱 | 엔진 없는 코어가 고정 틱으로 판정, 시각은 액션툴 데이터 |
 
 ### Technical Stack
 
