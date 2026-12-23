@@ -59,7 +59,7 @@ Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라�
 <td>전체 영상: <a href="https://blog.naver.com/kimdaeyoo_/222407238323">블로그</a></td>
 </tr>
 <tr>
-<th width="50%">v1: Hero History (2024) — 스토리 중심 액션 어드벤처 RPG</th>
+<th width="50%">v1: HH (2024) — 스토리 중심 액션 어드벤처 RPG</th>
 <th width="50%">v2: BM (2026) — 야구 매니저</th>
 </tr>
 <tr>
@@ -69,6 +69,18 @@ Unity 클라이언트 개발 포트폴리오입니다. 직접 설계한 클라�
 <tr>
 <td>전체 영상 (HD): <a href="https://raw.githubusercontent.com/Kimdaeyoo/unity-client-architecture/main/Docs/Demo/side-project-demo.mp4">GitHub에서 보기</a><br>백업: <a href="https://drive.google.com/file/d/1f7mFSnkm2mcs_3Hj11JcTgY3n8VxO91m/view?usp=sharing">Google Drive에서 보기</a></td>
 <td>개발 중: 아웃게임 UI, 경기 뷰어</td>
+</tr>
+<tr>
+<th width="50%">v2: HH (2026) — 스토리 중심 액션 어드벤처 RPG</th>
+<th width="50%"></th>
+</tr>
+<tr>
+<td><img src="Docs/Demo/hero-history-2026.gif" alt="HH v2 장면(v1 플레이, 액션툴 편집, 웜 보스 전투: 물기, 독 뿜기, 굴파기 습격, 대지 진동, 독 비, 죽음 연출)"></td>
+<td></td>
+</tr>
+<tr>
+<td>개발 중: 전투 코어, 액션툴, 웜 보스 AI(페이즈 전환, 스킬 7종), 상태이상</td>
+<td></td>
 </tr>
 </table>
 
